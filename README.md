@@ -89,6 +89,17 @@ Manual publishing still works: `./scripts/publish.sh`.
 
 ## Pricing
 
+Every `provider × model` route that appears in the logs gets a row in the **定价** panel at the
+bottom of the page: requests, tokens, cost so far, which layer supplied the price, the current
+unit price, three inputs (cache hit / cache miss / output, per 1M tokens), a currency selector
+and Save / Clear. The exchange rate has its own row. Saved prices recompute the whole page.
+
+- Built-in tiers are **USD**. Other vendors quote in **CNY** (Volcengine, for example): fill
+  their list prices and pick `CNY`, otherwise the cost is overstated by the USD/CNY rate.
+- The panel writes `$DSH_HOME/storages/usage/prices.json`; hand-editing the file still works.
+- Saving a price flattens peak/off-peak into one rate for that route. Edit the file if you
+  need separate peak and off-peak numbers.
+
 Costs are estimated, not billed. The built-in table follows
 [DeepSeek's published prices](https://api-docs.deepseek.com/quick_start/pricing),
 including peak/off-peak hours:
@@ -112,7 +123,11 @@ Override anything in `$DSH_HOME/storages/usage/prices.json`:
 
 Resolution order: `providers[provider].models[model]` → `providers[provider].default`
 → `models[model]` → built-in tier. A model that resolves to none is **unpriced**: its tokens
-are counted, its cost is excluded, and the page asks you for a price.
+are counted, its cost is excluded, and the pricing panel asks you for a price.
+
+The built-in tier only applies to DeepSeek routes (a `deepseek*` provider or model name).
+Before 0.4.0 any model whose name contained `pro` inherited the DeepSeek `pro` price, so a
+`doubao-…-pro` route was silently billed at DeepSeek rates.
 
 Web search calls are billed separately ($0.75 / 1000 successful requests) and counted on their own.
 
