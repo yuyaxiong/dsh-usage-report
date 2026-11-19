@@ -7,10 +7,23 @@ adds a **Settings → Usage** page that shows where the money went:
 
 - cost / request / token cards for a chosen range,
 - an hourly bar chart for a single day, daily charts for longer ranges,
-- per-model panels with request and token charts,
+- **a ledger split by model**: every model's cost, requests, tokens and share of the total,
+- per-model panels with cost, request and token charts and a cost line in each panel title,
 - **a per-purpose split** that separates conversation from auto review, session titles and compaction,
 - a custom date range picker and CSV export,
 - a manual price form for models outside the built-in table.
+
+## Cost by model
+
+The summary already prices every request per provider and model, so the page can group by
+model as well as by purpose:
+
+- **按模型拆分** lists each model with its cost (USD), requests, tokens and share of the
+  range total. Click a row to filter the whole page to that model; click it again to clear.
+- Each model's detail block repeats its total in the heading (`¥x.xx CNY · $y.yyyy`) and adds
+  a cost chart next to the request and token charts.
+- The CSV export carries `cost_cny` and one `total` row per model, so the export reconciles
+  with the on-screen split.
 
 ## The purpose split
 
@@ -112,8 +125,10 @@ Web search calls are billed separately ($0.75 / 1000 successful requests) and co
 - Session logs record `provider` and `model` but **not** `base_url` and not which credential
   paid, so two routes of the same adapter cannot be told apart after the fact. Give each route
   its own provider if you need them separate.
-- The purpose split follows the date range. It ignores the model filter, because the tracker
-  records one purpose per call, not a purpose × model grid.
+- The purpose split follows the date range and, from 0.3.0, the model filter: the summary
+  ships `purposesByModel`, so selecting a model also narrows the purpose rows. A host that
+  still runs an older server sends no such field; the page then falls back to the
+  whole-install purpose split and says so in the panel header.
 - `nodeLinker: hoisted` profiles copy plugin files on install. After editing the source under
   `~/.dsh/profiles/<name>/node_modules/`, run the install again.
 

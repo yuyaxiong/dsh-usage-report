@@ -1,7 +1,7 @@
 {
   "name": "@yuyaxiong/dsh-usage-report",
-  "version": "0.2.1",
-  "description": "Token usage and cost dashboard for DeepSeek Harness: charts by hour and day, per-model panels, and a per-purpose split that separates conversation from auto review.",
+  "version": "0.3.0",
+  "description": "Token usage and cost dashboard for DeepSeek Harness: per-model cost lines, a ledger split by model and by purpose, and charts by hour and day.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
