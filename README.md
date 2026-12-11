@@ -99,6 +99,8 @@ and Save / Clear. The exchange rate has its own row. Saved prices recompute the 
 - The panel writes `$DSH_HOME/storages/usage/prices.json`; hand-editing the file still works.
 - Saving a price flattens peak/off-peak into one rate for that route. Edit the file if you
   need separate peak and off-peak numbers.
+- Saving no longer reloads the page: the row keeps `Saving…` until the recomputed numbers
+  arrive, then shows `Saved` for a moment. Charts and scroll position stay where they were.
 
 Costs are estimated, not billed. The built-in table follows
 [DeepSeek's published prices](https://api-docs.deepseek.com/quick_start/pricing),
