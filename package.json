@@ -1,6 +1,6 @@
 {
   "name": "@yuyaxiong/dsh-usage-report",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Token usage and cost dashboard for DeepSeek Harness: per-model cost lines, a ledger split by model and by purpose, an editable price list with currency, and charts by hour and day.",
   "type": "module",
   "main": "lib/index.js",
@@ -34,7 +34,7 @@
   },
   "homepage": "https://github.com/yuyaxiong/dsh-usage-report",
   "engines": {
-    "dsh": "^0.2.2-rc.1"
+    "dsh": "^0.3.0-rc.2"
   },
   "dsh": {
     "bundle": {

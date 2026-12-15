@@ -71,6 +71,8 @@ Then list the package in `dsh.profile.bundles` of your profile's `package.json`
 
 Restart the host after install. The usage page appears under **Settings → Usage**.
 
+Requires DSH `0.3.0-rc.2` or newer in the 0.3 line. For DSH 0.2.x, use version 0.4.1.
+
 ## Release
 
 ```bash
